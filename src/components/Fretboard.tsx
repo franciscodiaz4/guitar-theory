@@ -13,6 +13,8 @@ interface Props {
   from?: number
   to?: number
   label: string
+  /** Strings to mark with a cross because they are not played. */
+  muted?: number[]
 }
 
 const LEFT = 46
@@ -21,7 +23,7 @@ const GAP = 30
 const WIDTH = 1120
 const OPEN_NAMES = ['E', 'B', 'G', 'D', 'A', 'E']
 
-export function Fretboard({ markers, active, from = 0, to = 21, label }: Props) {
+export function Fretboard({ markers, active, from = 0, to = 21, label, muted = [] }: Props) {
   const start = Math.max(0, from)
   const open = start === 0
   // The open-string column sits left of the nut.
@@ -50,6 +52,7 @@ export function Fretboard({ markers, active, from = 0, to = 21, label }: Props) 
         {[1, 2, 3, 4, 5, 6].map((s) => (
           <g key={s}>
             <line className="string" x1={open ? LEFT : x0} x2={x0 + fretW * count} y1={yOf(s)} y2={yOf(s)} strokeWidth={0.8 + s * 0.32} />
+            {muted.includes(s) && <text className="mute" x={x0 - 14} y={yOf(s) + 6}>×</text>}
             <text className="string-name" x={18} y={yOf(s) + 5}>{OPEN_NAMES[s - 1]}</text>
           </g>
         ))}

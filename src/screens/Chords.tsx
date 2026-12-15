@@ -1,17 +1,17 @@
 import { useCallback, useState } from 'react'
 import { playNow } from '../audio/engine'
-import { chordVoicing } from '../audio/layers'
+import { ChordPositions } from '../components/ChordPositions'
 import { ChordStack } from '../components/ChordStack'
 import { Choice } from '../components/Choice'
-import { Fretboard } from '../components/Fretboard'
-import { noteMarkers } from '../components/markers'
 import { Transport } from '../components/Transport'
 import { usePlayhead } from '../components/usePlayer'
 import { progressionChords, progressionsFor } from '../data/progressions'
 import { useApp } from '../state'
 import { chordScale, chordsInKey } from '../theory/chords'
+import { midiAt } from '../theory/fretboard'
 import { pretty } from '../theory/notes'
 import { getScale, inlineName, scaleRoot } from '../theory/scales'
+import { voicings } from '../theory/voicings'
 
 export function Chords() {
   const { settings, set } = useApp()
@@ -44,7 +44,7 @@ export function Chords() {
       <div className="chord-row">
         {chords.map((c, i) => (
           <button key={i} className="chord-card" aria-pressed={i === index}
-            onClick={() => { setIndex(i); playNow(chordVoicing(c).notes) }}>
+            onClick={() => { setIndex(i); playNow(voicings(c)[0].spots.map(midiAt)) }}>
             <small>{pretty(c.roman)}</small><b>{pretty(c.symbol)}</b><span>{c.notes.map(pretty).join(' ')}</span>
           </button>
         ))}
@@ -56,9 +56,7 @@ export function Chords() {
           <ChordStack chord={chord} />
         </section>
         <section>
-          <Fretboard label={`${chord.symbol} notes on the neck`} to={15}
-            markers={noteMarkers(chord.notes, labels === 'notes' ? chord.notes : chord.quality.tones, 15)} />
-          <p className="hint">Every place these notes appear. Orange is the chord's root; any nearby group holding all the notes is a playable version of the chord. Degrees here count from the chord's own root.</p>
+          <ChordPositions key={chord.symbol} chord={chord} labels={labels} />
         </section>
       </div>
       <section>
