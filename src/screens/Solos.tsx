@@ -71,6 +71,6 @@ function PracticeSolo({ solo }: { solo: Solo }) {
     <SoloDetail title={solo.title} about={solo.about} phrases={solo.phrases} part={part} tempo={solo.tempo} feel={solo.feel}
       keyPc={pitchClass(solo.key)} scale={getScale(solo.scale)}
       meta={`${solo.kind === 'etude' ? `Original study in the style of ${solo.by}` : `${solo.by}, simplified metal arrangement`} · ${solo.difficulty}`}
-      files={<><a href={`/midi/${solo.id}-backing.mid`} download>band only</a> or <a href={`/midi/${solo.id}-with-lead.mid`} download>band with lead guitar</a></>} />
+      files={<><a href={`${import.meta.env.BASE_URL}midi/${solo.id}-backing.mid`} download>band only</a> or <a href={`${import.meta.env.BASE_URL}midi/${solo.id}-with-lead.mid`} download>band with lead guitar</a></>} />
   )
 }
